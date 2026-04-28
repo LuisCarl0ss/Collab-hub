@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+build/
+
+# Variables de entorno (seguridad)
+.env
+
+# Archivos del editor
+.vscode/
+.DS_Store
