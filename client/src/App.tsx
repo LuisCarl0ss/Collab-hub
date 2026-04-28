@@ -6,8 +6,8 @@ import { SharedEditor } from './components/Editor/ShareEditor';
 function App() {
   const [isConnected, setIsConnected] = useState(false);
   const [users, setUsers] = useState<IUser[]>([]);
-  const [myUsername, setMyUsername] = useState(''); // Guardar tu nombre
-  const [activeEditorId, setActiveEditorId] = useState<string | null>(null); // Quién está editando
+  const [myUsername, setMyUsername] = useState('');
+  const [activeEditorId, setActiveEditorId] = useState<string | null>(null);
 
   useEffect(() => {
     socket.on('connect', () => setIsConnected(true));
@@ -16,7 +16,6 @@ function App() {
       setUsers(usersList);
     });
 
-    // Escuchar bloqueos para poner el lápiz en la lista
     socket.on(CollabEvents.EDITOR_LOCK, (data: { userId: string }) => {
       setActiveEditorId(data.userId);
     });
@@ -65,7 +64,6 @@ function App() {
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '30px' }}>
-          {/* Panel Lateral de Presencia */}
           <aside style={{ backgroundColor: '#f8f9fa', padding: '15px', borderRadius: '10px' }}>
             <h3 style={{ marginTop: 0, fontSize: '1.1em' }}>Usuarios ({users.length})</h3>
             <ul style={{ listStyle: 'none', padding: 0 }}>
@@ -87,14 +85,12 @@ function App() {
                   <span style={{ fontWeight: user.id === socket.id ? 'bold' : 'normal' }}>
                     {user.username} {user.id === socket.id && "(Tú)"}
                   </span>
-                  {/* EL LÁPIZ: Interoperabilidad en acción */}
                   {activeEditorId === user.id && <span title="Editando ahora">✍️</span>}
                 </li>
               ))}
             </ul>
           </aside>
 
-          {/* Área del Editor */}
           <main>
             <SharedEditor />
           </main>
